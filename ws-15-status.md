@@ -1,13 +1,24 @@
 # ws-15 status
 
-- Session start: 2026-11-29T13:40:51Z (automation run 1)
-- Worker: ws-15, model: Kimi K3, agent: droid
-- State: setup started
+- Session start: 2026-11-29T14:02:33Z (run 3 of oma-prover-ws-15)
+- Last update: 2026-11-29T14:05Z
+- Model: claude-opus-5-5 (agent: droid)
+- State: **setup started** (cloud-setup.sh downloaded, checksum OK; running `OMA_BUILD_MIN=45 bash ~/cloud-setup.sh`)
 
-## Step 1 environment
-- git, curl, python3, gh present; elan/lake/lean not yet installed
-- CPUs: 4; RAM: 7 GB total (7 free); disk: 44G free of 53G
+## Step 1 output
 
-## Progress
-- cloud-setup.sh downloaded, sha256 verified OK
-- Long setup (OMA_BUILD_MIN=45) starting in background
+```
+/usr/bin/git
+/usr/bin/curl
+/usr/bin/python3
+/usr/local/bin/gh
+4
+               total        used        free      shared  buff/cache   available
+Mem:               7           0           7           0           0           7
+/dev/root        53G  8.8G   44G  17% /
+```
+(elan, lake, lean not present before setup)
+
+## Problems
+
+None held yet.
