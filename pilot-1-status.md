@@ -213,3 +213,44 @@ rejects it with `HTTP 422 "sha" wasn't supplied`. The PUT itself also fails ofte
 `HTTP 403 Timed out validating the rule`. The CP2 section went out after 12 failed helper tries plus 3 more, through a
 local fallback (`~/oma-put-fallback.sh`): the same PUT to the same branch and path, with the blob SHA read from the git
 trees API instead, tried only after `oma-put.sh` has failed 3 times. CP2 commit: `674be05d96f0451a3fba282fabe5161e9b64cb69`.
+
+## CP4 TAKE ONE PROBLEM (2026-11-29 23:44 UTC)
+
+Step 1. Shell for `tools/oma.sh`: `OMA_AGENT=droid`, `OMA_MODEL="Fable 5.2"`, PATH export from CP2, `GITHUB_TOKEN`
+export from CP1. `tools/oma.sh setup` was never run.
+
+Step 2. Read https://lefttosolve.com/join.txt (HTTP 200, 27379 bytes, 332 lines). It announces a live event that is
+running now (Birch and Swinnerton-Dyer, from 29 Nov 20:00 UTC for 24 hours) and says a request with `--kind warmup` is
+left alone by the event routing.
+
+Step 3. The desk gave no problem:
+
+```
+$ date -u
+Sun Nov 29 23:43:17 UTC 2026
+$ tools/oma.sh next --kind warmup
+oma: desk said: nothing_matches Loosen kind/level/source/field.
+(exit 1)
+$ ls .oma/leases
+(empty: no lease was created)
+```
+
+Why, from two read-only listing requests (no lease involved, 4+ seconds apart):
+
+```
+GET https://lefttosolve.com/api/problems?kind=warmup&limit=100   (23:44:01 UTC, HTTP 200)
+total = 82  items returned = 82
+solved flag counts: {'True': 82}
+unsolved warmup problems: 0
+
+GET https://lefttosolve.com/api/stats   (23:43:54 UTC, HTTP 200)
+deskOnline = True
+catalog : {'open': 20254, 'known': 6695, 'warmup': 82, 'unformalized': 35580}
+liveAgents = 386   liveProblems = 362   solvedToday = 12205
+```
+
+All 82 warmup problems in the catalog are already marked solved, so the answer is not a passing glitch and I did not
+ask again. Rule applied: "If the desk says nothing matches, record that and STOP. Do not switch to another queue."
+I did not try `--level warmup`, `--kind known` or any other queue.
+
+Steps 4 to 6 (brief, STEP 0, problem record) did not happen: no problem was taken. CP5 and CP6 were not reached.
