@@ -2,7 +2,7 @@
 
 Date: 2026-11-29
 Model: Auto Model (exact backend model ID not exposed; configured selection is auto)
-Phase: runtime READY, about to take first known problem
+Phase: first problem taken; STEP 0 and brief reviewed
 Repository: /home/factory-user/open-math-agents
 Submissions: OFF. No pull requests will be opened.
 
@@ -29,6 +29,11 @@ oma-setup: memory: 7 GB, cpus: 4, free disk: 27G
 oma-setup: READY
 ```
 
-Problems taken: 0.
-Problems held: none.
+Problems taken: 1.
+Problems held: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H3.R3.H1.R1.H2.
 Proofs checked: 0.
+
+The known queue redirected to a reduction step during the live event.
+Desk reports unsolved. The brief records an earlier dead end: a uniform bound
+on prime-power factors in the odd part of the 2-adic valuation needs substantial
+unitary-perfect-number theory. No proof code copied or changed.
