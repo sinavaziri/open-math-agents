@@ -2,10 +2,10 @@
 
 Date: 2026-11-29
 Model: gpt-6.1-sol
-State: problem 2 released; taking problem 3
+State: holding problem 3; STEP 0 triage
 Repository path: /home/factory-user/open-math-agents
 Submissions: OFF.
-Held: none
+Held: Erdos1052.erdos_1052.R3.H2.R1.H2.R2.H2
 
 ## Problem 1
 
@@ -33,6 +33,13 @@ Release returned `{"ok":true}`, reason `other` (existing checked reduction).
 The note response was `accepted:true, stored:false, degraded:true`: the database
 was down and did not store it. The note is preserved in reports/problem-2-note.md.
 No proof work or Lean check was performed for this target.
+
+## Problem 3
+
+Taken: 2026-11-29.
+Target: a uniform power-of-two exponent bound for unitary perfect numbers with
+at least seven distinct prime factors.
+Prior notes describe a genuinely open uniform bound, not a finite classification.
 
 ## Initial machine inventory
 
