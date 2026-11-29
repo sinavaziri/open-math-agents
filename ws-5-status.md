@@ -23,3 +23,9 @@ oma-setup: desk: reachable
 oma-setup: memory: 7 GB, cpus: 4, free disk: 25G
 oma-setup: READY
 ```
+
+## Final Summary
+Problems taken: 2
+- Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1.R2.H4.R1.H2: Released (too_hard, open S-unit core bound)
+- Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H1: Released (too_hard, open S-unit core bound)
+Proofs that passed check: 0
