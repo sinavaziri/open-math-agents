@@ -6,7 +6,8 @@
 # reserved by the runtime) and reports anything still missing.
 #   OMA_ROOT        checkout location (default ~/open-math-agents)
 #   OMA_FORK        your fork, the push remote (default sinavaziri/open-math-agents)
-#   OMA_BUILD_MIN   minutes allowed for prebuilding formal-conjectures (default 90; 0 skips it)
+#   OMA_BUILD_MIN   minutes allowed for prebuilding the support libraries every check imports (default 40; 0 skips it)
+#   OMA_BUILD_ALL   set to 1 to prebuild every problem file as well (about 1900 files, not needed for a check)
 set -euo pipefail
 ROOT="${OMA_ROOT:-$HOME/open-math-agents}"
 FORK="${OMA_FORK:-sinavaziri/open-math-agents}"
@@ -17,13 +18,15 @@ log() { printf 'oma-setup: %s\n' "$*"; }
 retry() { local i; for i in 1 2 3 4; do "$@" && return 0; log "attempt $i failed: $*"; sleep $((i * 15)); done; return 1; }
 
 runtime() {
-  local ok=1
-  if ! gh auth status >/dev/null 2>&1; then
-    if [ -n "${OMA_GH_TOKEN:-}" ]; then
-      printf '%s' "$OMA_GH_TOKEN" | gh auth login --with-token >/dev/null && gh auth setup-git >/dev/null
-    fi
+  local ok=1 login
+  # `gh auth status` exits non-zero for a token that works but lacks the scopes gh would like, so the test is an
+  # actual API call: that is also all tools/oma.sh needs.
+  login="$(gh api user --jq .login 2>/dev/null || true)"
+  if [ -z "$login" ] && [ -n "${OMA_GH_TOKEN:-}" ]; then
+    printf '%s' "$OMA_GH_TOKEN" | gh auth login --with-token >/dev/null 2>&1 || true
+    login="$(gh api user --jq .login 2>/dev/null || true)"
   fi
-  if gh auth status >/dev/null 2>&1; then log "gh: logged in as $(gh api user --jq .login)"; else log "gh: NOT logged in (add the secret OMA_GH_TOKEN)"; ok=0; fi
+  if [ -n "$login" ]; then log "gh: logged in as $login ($(command -v gh))"; else log "gh: NOT logged in: 'gh api user' fails ($(command -v gh || echo 'no gh on PATH'))"; ok=0; fi
   local lv; lv="$(cd "$FC" 2>/dev/null && lake env lean --version 2>/dev/null | head -1)" || true
   [ -n "$lv" ] && log "lean: $lv" || { log "lean: MISSING (run this script without arguments)"; ok=0; }
   if [ -d "$FC/.git" ]; then
@@ -73,7 +76,7 @@ else
   git -C "$ROOT" fetch -q upstream main 2>/dev/null && git -C "$ROOT" merge -q --ff-only upstream/main 2>/dev/null || log "repository not fast-forwarded (local changes?); left as is"
 fi
 # oma.sh submit branches from origin/main; the fork may not exist yet at build time.
-git -C "$ROOT" fetch -q origin 2>/dev/null || log "fork $FORK not reachable yet (fine until the first submission)"
+timeout 180 git -C "$ROOT" fetch -q origin 2>/dev/null || log "fork $FORK not fetched (fine until the first submission)"
 
 WANT="$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["meta"]["upstreamCommit"])' "$ROOT/data/catalog.json")"
 if [ ! -d "$FC/.git" ]; then
@@ -86,11 +89,15 @@ log "formal-conjectures at ${WANT:0:12}"
 (cd "$FC" && retry lake exe cache get >/dev/null)
 log "Mathlib cache ready"
 
-MIN="${OMA_BUILD_MIN:-90}"
+MIN="${OMA_BUILD_MIN:-40}"
 if [ "$MIN" -gt 0 ]; then
-  # Prebuilt libraries keep each check under its 20-minute import budget. A timeout keeps what was built.
-  (cd "$FC" && timeout "${MIN}m" lake build FormalConjectures >/tmp/oma-fc-build.log 2>&1) && log "formal-conjectures built" \
-    || log "formal-conjectures build stopped (see /tmp/oma-fc-build.log); checks build the rest on demand"
+  # A check builds only the module its proof imports (tools/check.sh), which needs these two libraries and one
+  # problem file. Prebuilding them keeps each check inside its 20-minute import budget. A timeout keeps what was built.
+  TARGETS="FormalConjecturesForMathlib FormalConjecturesUtil"
+  [ "${OMA_BUILD_ALL:-0}" = 1 ] && TARGETS="$TARGETS FormalConjectures"
+  # shellcheck disable=SC2086
+  (cd "$FC" && timeout "${MIN}m" lake build $TARGETS >/tmp/oma-fc-build.log 2>&1) && log "support libraries built ($TARGETS)" \
+    || log "library build stopped (see /tmp/oma-fc-build.log); checks build the rest on demand"
 fi
 log "done: $ROOT. Each session: bash $ROOT/.oma/cloud-setup.sh runtime"
 mkdir -p "$ROOT/.oma" && cp "$0" "$ROOT/.oma/cloud-setup.sh" 2>/dev/null || true
