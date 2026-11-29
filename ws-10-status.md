@@ -1,30 +1,20 @@
+Session start: 2026-11-29T14:03:23.948Z
+
 # oma-prover-ws-10
 
-Session start: 2026-11-29T13:41:20.125Z
-Updated: 2026-11-29T13:42:00Z
-Model: gpt-6.1-sol
-Stage: setup started
-Repository path: /home/factory-user/open-math-agents
-Submissions: OFF. Checked proofs are reserved for owner review.
-Problems held: none.
+Model: GPT-6.2 Astra
 
-## Initial machine inventory
+Setup started. The pinned setup script passed SHA-256 verification. No problem held.
+
+## Initial inventory
 
 ```text
 /usr/bin/git
 /usr/bin/curl
 /usr/bin/python3
 /usr/local/bin/gh
-4 CPUs
-Memory: 7 GB total, 0 GB used, 7 GB available
-Disk: 53 GB total, 8.8 GB used, 44 GB available, 17% used
-elan, lake, lean: not initially on PATH
+4
+               total        used        free      shared  buff/cache   available
+Mem:               7           0           7           0           0           7
+/dev/root        53G  8.8G   44G  17% /
 ```
-
-## Setup
-
-The required setup script SHA-256 passed:
-`bd0dbfe3915f07f05c47da66e1a1f5eb1c404b3661cbad88d87651a0cb26e083`.
-
-GitHub authentication is available for the owner account.
-Runtime check has not yet run. No proof work has started.
