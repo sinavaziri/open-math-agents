@@ -1,14 +1,25 @@
-# oma-prover-ws-11 Status
-Session start: Sun Nov 29 13:41:45 UTC 2026
-Model: Gemini 3.1 Pro
+# ws-11 status
 
-## Setup Started
-Step 1 output:
+- Session start: 2026-11-29T14:06Z (this run)
+- Automation: oma-prover-ws-11
+- Model: Kimi K3
+- Agent: droid
+
+## Phase
+Setup started (cloud-setup.sh running in background, OMA_BUILD_MIN=45).
+
+## Step 1 environment record
+```
+Sun Nov 29 14:06:20 UTC 2026
 /usr/bin/git
 /usr/bin/curl
 /usr/bin/python3
 /usr/local/bin/gh
-4
-               total        used        free      shared  buff/cache   available
-Mem:               7           0           7           0           0           7
-/dev/root        53G  8.7G   44G  17% /
+(elan/lake/lean not yet installed)
+4 CPUs
+Mem: 7 GB total
+Disk: 53G total, 44G free
+```
+
+## Holds
+None yet.
