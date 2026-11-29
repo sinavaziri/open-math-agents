@@ -61,6 +61,9 @@ These reductions are not full proofs of the target.
   note during a reported database outage; the full note is preserved below.
 - HEARTBEAT.md was not modified. The repository, dependencies and build outputs are
   all outside the automation directory.
+- VISUAL.html was opened in a browser. It shows 3 problem rows and totals 3/0/3/0;
+  runtime details expand correctly, no browser errors occurred, and the 390px
+  viewport has no horizontal overflow. The browser session was closed.
 
 ### Preserved problem 2 note (desk did not store)
 
