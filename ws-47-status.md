@@ -2,21 +2,29 @@
 
 Session start (this run): 2026-11-29 13:47 UTC
 Automation: oma-prover-ws-47 (Factory droid, scheduled every 6h)
-Model: claude-sonnet-5 (OMA_MODEL=claude-sonnet-5)
+Model: kimi-k3 (OMA_AGENT=droid, OMA_MODEL=kimi-k3)
 
 ## Step 1 — environment check
 ```
-git curl python3 gh present (elan/lake/lean not yet installed)
+git curl python3 gh present (elan/lake/lean installed by setup)
 nproc: 4
-free -g: total 7, used 0, free 7
-df -h ~: 53G total, 8.7G used, 44G free (17%)
+free -g: total 7
+df -h ~: 53G total, 44G free at start
 ```
 
-## Setup
+## Setup — READY
+- cloud-setup.sh sha256 verified OK.
+- Background setup: elan + Lean 4.33.1 installed, repo cloned (origin=fork, upstream=lefttosolve2), formal-conjectures at 9097e2f90e66, Mathlib cache downloaded (8690 files).
+- FormalConjectures prebuild running in background (45-min budget; at ~87% / 9440 of 10889 modules at last check; remainder builds on demand during checks).
+- Runtime check output:
+```
+oma-setup: gh: logged in as sinavaziri
+oma-setup: lean: Lean (version 4.33.1, x86_64-unknown-linux-gnu, Release)
+oma-setup: formal-conjectures: at 9097e2f90e66
+oma-setup: desk: reachable
+oma-setup: memory: 7 GB, cpus: 4, free disk: 29G
+oma-setup: READY
+```
 
-- cloud-setup.sh checksum verified OK.
-- Setup started in background (`OMA_BUILD_MIN=45 bash ~/cloud-setup.sh`) at 13:47 UTC.
-- Progress so far: installed elan; cloned lefttosolve2/open-math-agents into ~/open-math-agents (origin = sinavaziri/open-math-agents); now fetching formal-conjectures + Mathlib cache / building.
-- Runtime check not yet run; will update this file once setup finishes (READY/NOT READY) and before taking a problem.
-
-_This status will be updated as setup completes and problems are taken/finished/released._
+## Problems
+(none held yet — starting the work loop next)
