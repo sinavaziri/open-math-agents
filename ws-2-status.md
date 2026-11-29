@@ -2,7 +2,7 @@
 
 Date: 2026-11-29
 Model: Auto Model (exact backend model ID not exposed; configured selection is auto)
-Phase: second problem taken; STEP 0 and prior notes reviewed
+Phase: second problem released
 Repository: /home/factory-user/open-math-agents
 Submissions: OFF. No pull requests will be opened.
 
@@ -30,7 +30,7 @@ oma-setup: READY
 ```
 
 Problems taken: 2.
-Problems held: Erdos1052.erdos_1052.R2.H1.R1.H1.R3.H1.R2.H3.R1.H3.
+Problems held: none.
 Proofs checked: 0.
 
 The known queue redirected to a reduction step during the live event.
@@ -43,3 +43,5 @@ pull request search returned no entries; the broad search had unrelated targets.
 Second target: a uniform bound for the repeated-prime part of 2^v2(n)+1.
 Desk reports unsolved. Prior checked notes prove helper identities and
 obstructions, not this H3. No teammate proof code has been copied.
+Released second problem as too_hard with note #296426. Exact-title PR
+search returned no entries. No faithful uniform-bound proof was found.
