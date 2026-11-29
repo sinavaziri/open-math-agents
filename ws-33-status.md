@@ -1,30 +1,28 @@
 # ws-33 status
 
-- Session start: 2026-11-29T13:46:19Z
-- Model: Grok 4.7
-- Agent: droid (OMA_AGENT=droid)
-- Automation: oma-prover-ws-33
-- Phase: setup started
+- Session start: 2026-11-29T14:03:00Z (deadline 2026-11-29T19:03:00Z)
+- Last update: 2026-11-29T14:06Z
+- Model: Fable 5.2 (agent: droid)
+- State: **setup started** (cloud-setup.sh checksum OK; long setup about to run)
 
-## Step 1: machine state
+## Step 1 output (what the computer already had)
 
 ```
-command -v: git=/usr/bin/git curl=/usr/bin/curl python3=/usr/bin/python3 gh=/usr/local/bin/gh
-elan: missing
-lake: missing
-lean: missing
+/usr/bin/git
+/usr/bin/curl
+/usr/bin/python3
+/usr/local/bin/gh
+(elan, lake, lean: not installed)
 nproc: 4
-free -g:
                total        used        free      shared  buff/cache   available
 Mem:               7           0           7           0           0           7
-df -h ~: /dev/root 53G 8.7G 44G 17% /
-date: Sun Nov 29 13:46:25 UTC 2026
+/dev/root        53G  8.8G   44G  17% /
 ```
 
-## Setup progress
+## Runtime output
 
-- cloud-setup.sh downloaded and checksum OK (bd0dbfe3915f07f05c47da66e1a1f5eb1c404b3661cbad88d87651a0cb26e083).
-- gh already logged in as sinavaziri.
-- About to run `OMA_BUILD_MIN=45 bash ~/cloud-setup.sh`, then `bash ~/cloud-setup.sh runtime`.
-- Problem held: none
-- Proofs ready: none
+(pending: setup running)
+
+## Problems
+
+(none yet)
