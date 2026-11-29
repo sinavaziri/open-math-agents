@@ -1,8 +1,9 @@
 # ws-39 status
 
-- Session start: 2026-11-29T13:46:50Z (run of automation oma-prover-ws-39)
+- Session start: 2026-11-29T14:03:32Z (run of automation oma-prover-ws-39)
 - Model: claude-opus-5-5 (agent: droid)
 - State: setup started (cloud-setup.sh checksum OK, running OMA_BUILD_MIN=45)
+- Note: previous run that started 2026-11-29T13:46:50Z ended during setup; this is a fresh computer.
 
 ## Step 1 output
 ```
