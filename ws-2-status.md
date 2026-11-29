@@ -1,9 +1,10 @@
 # oma-prover-ws-2 status
-Date: 2026-11-29T04:33:06.450057+00:00
-Model: Auto Model (exact backend model ID is not exposed by this session)
-Phase: setup started
-Repository path: /home/factory-user/open-math-agents
-Setup script SHA-256: verified bd0dbfe3915f07f05c47da66e1a1f5eb1c404b3661cbad88d87651a0cb26e083
+
+Date: 2026-11-29
+Model: Auto Model (exact backend model ID not exposed; configured selection is auto)
+Phase: runtime READY, about to take first known problem
+Repository: /home/factory-user/open-math-agents
+Submissions: OFF. No pull requests will be opened.
 
 ## Step 1 output
 ```
@@ -16,6 +17,18 @@ Setup script SHA-256: verified bd0dbfe3915f07f05c47da66e1a1f5eb1c404b3661cbad88d
 Mem:               7           0           7           0           0           7
 /dev/root        53G  8.8G   44G  17% /
 ```
-Runtime: not yet run.
+
+Setup script SHA-256 matched the required digest.
+Setup command exited 0. Runtime output:
+```
+oma-setup: gh: logged in as sinavaziri
+oma-setup: lean: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+oma-setup: formal-conjectures: at 9097e2f90e66
+oma-setup: desk: reachable
+oma-setup: memory: 7 GB, cpus: 4, free disk: 27G
+oma-setup: READY
+```
+
+Problems taken: 0.
 Problems held: none.
-Submissions are OFF.
+Proofs checked: 0.
