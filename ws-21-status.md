@@ -1,32 +1,12 @@
 # ws-21 status
 
-- Session start: 2026-11-29T14:02:46Z (planned end: 2026-11-29T19:02:46Z at the latest)
-- Model: Fable 5.2 (agent: droid)
-- Last update: 2026-11-29T14:06Z
+Session start: 2026-11-29 (UTC)
+Automation: oma-prover-ws-21
+Model: Kimi K3
+Agent: droid
 
-## Current state
+## Step 1 environment
+git, curl, python3, gh present; elan/lake/lean initially absent (installed by setup); 4 CPUs; 8 GB RAM; 44 GB free disk.
 
-setup started (cloud-setup.sh downloaded, checksum OK; long build about to start)
-
-## Step 1 output (what the computer already had)
-
-```
-/usr/bin/git
-/usr/bin/curl
-/usr/bin/python3
-/usr/local/bin/gh
-4
-               total        used        free      shared  buff/cache   available
-Mem:               7           0           7           0           0           7
-/dev/root        53G  8.8G   44G  17% /
-```
-
-(elan, lake and lean were not installed.)
-
-## Runtime check
-
-not run yet
-
-## Problems
-
-none yet
+## State
+Setup started (cloud-setup.sh running in background, OMA_BUILD_MIN=45). Checksum verified OK.
