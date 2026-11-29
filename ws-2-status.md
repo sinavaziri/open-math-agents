@@ -2,7 +2,7 @@
 
 Date: 2026-11-29
 Model: Auto Model (exact backend model ID not exposed; configured selection is auto)
-Phase: third problem taken; STEP 0 reviewed
+Phase: finished, three-problem run limit reached
 Repository: /home/factory-user/open-math-agents
 Submissions: OFF. No pull requests will be opened.
 
@@ -30,7 +30,7 @@ oma-setup: READY
 ```
 
 Problems taken: 3.
-Problems held: Erdos396.erdos_396.R3.H2.R1.H2.
+Problems held locally: none.
 Proofs checked: 0.
 
 The known queue redirected to a reduction step during the live event.
@@ -50,3 +50,30 @@ Third target is the arbitrary-length carry-covered window construction.
 Desk reports unsolved. PR search includes pre-existing reductions of this
 target, including https://github.com/lefttosolve2/open-math-agents/pull/48820.
 No proof work started, pending the existing-PR gate.
+
+## Final outcome
+
+1. Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H3.R3.H1.R1.H2:
+   released too_hard, note #296277 stored, release returned ok.
+2. Erdos1052.erdos_1052.R2.H1.R1.H1.R3.H1.R2.H3.R1.H3:
+   released too_hard, note #296426 stored, release returned ok.
+3. Erdos396.erdos_396.R3.H2.R1.H2:
+   release requested as other under the owner's existing-PR gate.
+   Existing open reduction PR: https://github.com/lefttosolve2/open-math-agents/pull/48820.
+   This is not a proof of the target, and the desk still reports it unsolved.
+
+The desk entered degraded mode during the third note and release. Both returned:
+accepted=true, stored=false, degraded=true. The release response says the lease
+will expire when heartbeats stop. Local lease directory is empty. No further
+heartbeats will be sent. The server-side release was NOT confirmed stored.
+
+Third note, preserved here because the desk did not store it:
+STEP 0 only; no proof work started. Existing open and merged reductions of
+the target were found. Conservatively avoided overlap under the owner's PR gate.
+Read the brief and prior dead ends; did not copy proof code, repeat the failed
+construction, or claim a partial lemma. This was the third problem of the run.
+
+Lean checks run: 0. Passing proofs: 0. Ready branches: none.
+No submissions, pull requests, proof-code notes, or git identity changes.
+The three generated proof skeletons remain unchanged and are NOT checked proofs.
+Only status-branch writes were published via the GitHub API.
