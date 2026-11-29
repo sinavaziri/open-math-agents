@@ -129,3 +129,62 @@ $ bash ~/oma-put.sh oma-status/pilot-1 pilot-1-status.md ~/pilot-1-status.md "pi
 ```
 
 CP1 publish commit SHA: `41b9fe669f983cba8f1b2bdf336abe147bf59de8` (first attempt, 23:21 UTC). CP1 passed.
+
+## CP2 SETUP (2026-11-29 23:33 UTC)
+
+Started with the harness's background runner (a plain `nohup ... &` is killed here when the tool call returns): `bash ~/cloud-setup.sh > ~/setup.log 2>&1`. Polled with `sleep 120; tail ~/setup.log`.
+
+Setup took **10 minutes** (592 s: start 23:21:21 UTC, last write to setup.log 23:31:13 UTC).
+
+All `oma-setup:` lines of `~/setup.log`:
+
+```
+oma-setup: installed elan
+oma-setup: cloned lefttosolve2/open-math-agents into /home/factory-user/open-math-agents (origin = sinavaziri/open-math-agents)
+oma-setup: fork sinavaziri/open-math-agents not fetched (fine until the first submission)
+oma-setup: formal-conjectures at 9097e2f90e66
+oma-setup: Mathlib cache ready
+oma-setup: support libraries built (FormalConjecturesForMathlib FormalConjecturesUtil)
+oma-setup: done: /home/factory-user/open-math-agents. Each session: bash /home/factory-user/open-math-agents/.oma/cloud-setup.sh runtime
+```
+
+Last 15 lines of `~/setup.log` (line 12 is one very long carriage-return progress line from `lake exe cache get`; cut here to its first and last 160 characters):
+
+```
+✔ [17/27] Built Cache.Requests (1.7s)
+✔ [18/27] Built Cache.Marker (508ms)
+✔ [19/27] Built Cache.Marker:c.o (130ms)
+✔ [20/27] Built Cache.Query (619ms)
+✔ [21/27] Built Cache.Query:c.o (284ms)
+✔ [22/27] Built Cache.Warning (581ms)
+✔ [23/27] Built Cache.Warning:c.o (248ms)
+✔ [24/27] Built Cache.Requests:c.o (2.8s)
+✔ [25/27] Built Cache.Main (1.1s)
+✔ [26/27] Built Cache.Main:c.o (967ms)
+✔ [27/27] Built cache:exe (1.0s)
+Downloaded: 1 file(s) [attempted 1/8690 = 0%, 34 KB/s], Decompressed: 0[KDownloaded: 3 file(s) [attempted 3/8690 = 0%, 10 KB/s], Decompressed: 1[KDownloade ...[cut]...  8688 file(s) [attempted 8688/8690 = 99%, 214 KB/s], Decompressed: 1742[KDownloaded: 8690 file(s) [attempted 8690/8690 = 100%, 214 KB/s], Decompressed: 1742[K
+oma-setup: Mathlib cache ready
+oma-setup: support libraries built (FormalConjecturesForMathlib FormalConjecturesUtil)
+oma-setup: done: /home/factory-user/open-math-agents. Each session: bash /home/factory-user/open-math-agents/.oma/cloud-setup.sh runtime
+```
+
+Runtime check (run in a shell that starts with the CP1 fix `export GITHUB_TOKEN="$OMA_GH_TOKEN"`):
+
+```
+$ bash ~/cloud-setup.sh runtime
+oma-setup: gh: logged in as sinavaziri (/usr/local/bin/gh)
+oma-setup: lean: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+oma-setup: formal-conjectures: at 9097e2f90e66
+oma-setup: desk: reachable
+oma-setup: memory: 7 GB, cpus: 4, free disk: 31G
+oma-setup: READY
+(exit 0)
+$ export PATH="$HOME/.elan/bin:$HOME/.local/bin:$PATH"; command -v lake lean gh
+/home/factory-user/.elan/bin/lake
+/home/factory-user/.elan/bin/lean
+/usr/local/bin/gh
+```
+
+GATE result: **passed**, the runtime output ends with `oma-setup: READY`.
+
+Surprise: the log line `fork sinavaziri/open-math-agents not fetched` means `git fetch origin` did not finish within the script's 180 s. It does not matter for this run (submissions are off).
