@@ -122,3 +122,10 @@ The GitHub API also answered one transient `HTTP 429 haproxy queue timeout` whil
 ### 6. First publish
 
 The commit SHA of this write is recorded in the next lines, right after the helper prints it.
+
+```
+$ bash ~/oma-put.sh oma-status/pilot-1 pilot-1-status.md ~/pilot-1-status.md "pilot-1 status"
+41b9fe669f983cba8f1b2bdf336abe147bf59de8
+```
+
+CP1 publish commit SHA: `41b9fe669f983cba8f1b2bdf336abe147bf59de8` (first attempt, 23:21 UTC). CP1 passed.
