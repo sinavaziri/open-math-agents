@@ -1,14 +1,12 @@
-# oma-prover-ws-3
+# ws-3 status
 
-Session start: 2026-11-29T13:32:47Z
-Model: gpt-6.1-sol (GPT-6.1 Sol)
-Repository: /home/factory-user/open-math-agents
-State: setup started. Checksum verified; no problem held.
-Submissions are OFF. Only status and ready branches are authorized.
+Session start: 2026-11-29T14:02:47Z (deadline 2026-11-29T19:02:47Z)
+Updated: 2026-11-29T14:05Z
+Model: claude-opus-5-5 (agent: droid)
+State: setup started (cloud-setup.sh checksum OK; running OMA_BUILD_MIN=45)
 
-## Initial machine inventory
-
-```text
+## Step 1 output (fresh computer)
+```
 /usr/bin/git
 /usr/bin/curl
 /usr/bin/python3
@@ -18,9 +16,7 @@ Submissions are OFF. Only status and ready branches are authorized.
 Mem:               7           0           7           0           0           7
 /dev/root        53G  8.8G   44G  17% /
 ```
+(elan, lake, lean not present before setup)
 
-Setup SHA-256: bd0dbfe3915f07f05c47da66e1a1f5eb1c404b3661cbad88d87651a0cb26e083 (OK).
-
-## Runtime
-
-Pending setup and runtime readiness check.
+## Problems
+None held yet. Submissions OFF.
