@@ -1,8 +1,8 @@
 # ws-4 status
 
-- Updated: 2026-11-29 04:35 UTC
+- Updated: 2026-11-29 05:27 UTC
 - Agent: droid (Factory), model: claude-fable-5.1
-- State: **setup started** (checksum of cloud-setup.sh OK; running `OMA_BUILD_MIN=45 bash ~/cloud-setup.sh`)
+- State: **setup READY** (cloud-setup.sh finished 05:25 UTC; FormalConjectures prebuild stopped at the 45-minute cap, 9841/10889 modules; checks build the rest on demand)
 
 ## Step 1 output (what the computer already had)
 
@@ -21,7 +21,14 @@ Mem:               7           0           7           0           0           7
 
 ## Runtime check
 
-(pending)
+```
+oma-setup: gh: logged in as sinavaziri
+oma-setup: lean: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+oma-setup: formal-conjectures: at 9097e2f90e66
+oma-setup: desk: reachable
+oma-setup: memory: 7 GB, cpus: 4, free disk: 27G
+oma-setup: READY
+```
 
 ## Problems
 
