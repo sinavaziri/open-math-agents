@@ -1,8 +1,8 @@
 # ws-4 status
 
-- Updated: 2026-11-29 05:37 UTC
+- Updated: 2026-11-29 05:36 UTC
 - Agent: droid (Factory), model: claude-fable-5.1
-- State: **working** (setup READY at 05:25 UTC; the desk redirects every `next` to live-event steps of Erdős #1052 / #101)
+- State: **finished** (3 problems taken, the cap of this run; nothing held; no proof passed check, so no oma-ready/* branch)
 
 ## Step 1 output (what the computer already had)
 
@@ -19,7 +19,7 @@ Mem:               7           0           7           0           0           7
 /dev/root        53G  8.8G   44G  17% /
 ```
 
-## Runtime check
+## Runtime check (05:25 UTC)
 
 ```
 oma-setup: gh: logged in as sinavaziri
@@ -33,10 +33,16 @@ oma-setup: READY
 
 ## Problems
 
+The live event (Erdős #142 / #1052 / #396 / #101, until 17:00 UTC) redirects every `next --kind open` to event steps.
+
 | # | id | taken (UTC) | outcome |
 |---|----|-------------|---------|
-| - | Erdos1052.erdos_1052.R2.H2.R1.H3.R2.H2.R3.H2 | 05:29 | STEP 0: exact-id PRs #58627, #52937 already open. Released (other) without proving. |
+| - | Erdos1052.erdos_1052.R2.H2.R1.H3.R2.H2.R3.H2 | 05:29 | STEP 0: exact-id PRs #58627, #52937 already open. Released (other). |
 | - | Erdos101.erdos_101.R1.H2.R2.H2.R1.H2.R3.H3.R1.H3 | 05:30 | STEP 0: exact-id PR #63949 already open. Released (other). |
-| 1 | Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H1.R1.H1 | 05:31 | Step H1 = uniform bound on v2(n) for unitary perfect n whose only odd square prime is 5: the finiteness core of #1052 itself (class of Wall's 5th number). Hypotheses not contradictory. Posted DEAD END note #297347, released too_hard at 05:36. |
+| 1 | Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H1.R1.H1 | 05:30 | H1 = uniform bound on v2(n) for unitary perfect n whose only odd square prime is 5 (shape of Wall's 5th number). This is the finiteness core of #1052; hypotheses not contradictory. DEAD END note #297347 posted. Released too_hard. |
+| 2 | Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R1.H2 | 05:32 | H2 = for every prime p > 127 a bound on v2(n) with p dividing v2(n)/2; needs a witness prime q dividing 4^p+1 for each p, no uniform theorem. Note and release were sent while the desk was in degraded mode (database down, "nothing was stored"); the lease lapses by itself. Released too_hard (not stored). |
+| - | Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R1.H2.R1.H2 | 05:33 | STEP 0: exact-id PRs #63217, #58176 already open. Released (other). |
+| 3 | Erdos1052.erdos_1052.R2.H2.R1.H3.R3.H2 | 05:33 | H2 = bound V on v2(1+p) uniform in a for a fixed powerful odd core c; the 2-adic ledger gives only v2(1+p) <= a+1-v2(sigma*(c)). Open core, agrees with 9 earlier dead ends. DEAD END note #298130 posted. Released too_hard. |
 
-Currently holding: nothing. Taking the next problem.
+Proofs that passed `tools/oma.sh check`: none. Ready branches pushed: none. Submissions: none (gate OFF).
+Currently holding: nothing.
