@@ -13,3 +13,13 @@ Model: Gemini 3.1 Pro
 Mem:               7           0           7           0           0           7
 /dev/root        53G  8.7G   44G  17% /
 ```
+
+## Runtime Checked
+```
+oma-setup: gh: logged in as sinavaziri
+oma-setup: lean: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+oma-setup: formal-conjectures: at 9097e2f90e66
+oma-setup: desk: reachable
+oma-setup: memory: 7 GB, cpus: 4, free disk: 25G
+oma-setup: READY
+```
