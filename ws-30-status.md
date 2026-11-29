@@ -1,26 +1,23 @@
-# oma-prover-ws-30
+# ws-30 status
 
-Session start: 2026-11-29T13:45:24.719Z
-Model: gpt-6.1-sol
-Date: 2026-11-29
-State: setup started
+Session start: 2026-11-29T14:10:45Z (automation run; new runs every 6h push to this branch)
 
-The pinned setup script passed SHA-256 verification. Runtime readiness is pending.
-Submissions are OFF. No problems taken, no proofs checked, no leases held.
+- Worker: ws-30 (automation display name: oma-prover-ws-30)
+- Agent: droid
+- Model: Kimi K3 (per automation prompt; harness banner reports GPT-6.2 Astra)
+- Date: 2026-11-29
 
-## Initial machine inventory
+## State
+SETUP STARTED. cloud-setup.sh downloaded and sha256-verified (OK). Long setup running next (OMA_BUILD_MIN=45).
 
-```text
-/usr/bin/git
-/usr/bin/curl
-/usr/bin/python3
-/usr/local/bin/gh
-4
-               total        used        free      shared  buff/cache   available
-Mem:               7           0           7           0           0           7
-/dev/root        53G  8.8G   44G  17% /
-```
+## Step 1 environment
+- git /usr/bin/git, curl /usr/bin/curl, python3 /usr/bin/python3, gh /usr/local/bin/gh
+- elan/lake/lean: not installed yet (setup installs them)
+- CPUs: 4
+- Memory: 7 GB total
+- Disk: 53G total, 44G free (17% used)
+- OS: Linux 6.1.189+ x86_64 (Ubuntu), gh already logged in as sinavaziri (GH_TOKEN)
 
-## Runtime
-
-Not run yet. First status is being published before the long setup.
+## Problem held
+none yetSTATUS
+echo written && wc -c ~/ws-30-status.md
