@@ -188,3 +188,28 @@ $ export PATH="$HOME/.elan/bin:$HOME/.local/bin:$PATH"; command -v lake lean gh
 GATE result: **passed**, the runtime output ends with `oma-setup: READY`.
 
 Surprise: the log line `fork sinavaziri/open-math-agents not fetched` means `git fetch origin` did not finish within the script's 180 s. It does not matter for this run (submissions are off).
+
+## CP3 CHECKER SELF-TEST (2026-11-29 23:42 UTC)
+
+```
+$ cd ~/open-math-agents
+$ git fetch -q upstream && git checkout -q --detach upstream/main
+(exit 0)   HEAD is now 951284ce93 (upstream/main at 23:40 UTC)
+$ time tools/check.sh proofs/OeisA183129.a_0.lean /tmp/selftest.json
+
+real	1m31.352s
+user	0m15.977s
+sys	0m25.807s
+(check.sh exit 0)
+$ python3 -c 'import json;d=json.load(open("/tmp/selftest.json"));print(d["verdict"],d["reason"])'
+accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+```
+
+GATE result: **passed**, verdict `accepted` in 1 min 31 s.
+
+Publishing note (CP2 and later): `oma-put.sh` now fails most of the time on this repository. Its `GET contents` call
+answers `HTTP 429 haproxy queue timeout`, the helper swallows that error and sends the PUT without a `sha`, and GitHub
+rejects it with `HTTP 422 "sha" wasn't supplied`. The PUT itself also fails often with
+`HTTP 403 Timed out validating the rule`. The CP2 section went out after 12 failed helper tries plus 3 more, through a
+local fallback (`~/oma-put-fallback.sh`): the same PUT to the same branch and path, with the blob SHA read from the git
+trees API instead, tried only after `oma-put.sh` has failed 3 times. CP2 commit: `674be05d96f0451a3fba282fabe5161e9b64cb69`.
