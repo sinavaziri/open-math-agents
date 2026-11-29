@@ -2,8 +2,8 @@
 
 Date: 2026-11-29
 Model: gpt-6.1-sol
-State: setup started
-Repository path: /home/factory-user/open-math-agents (setup pending)
+State: READY; taking first open problem
+Repository path: /home/factory-user/open-math-agents
 Submissions: OFF. No problem held.
 
 ## Initial machine inventory
@@ -22,4 +22,18 @@ Mem:               7           0           7           0           0           7
 The approved setup script passed SHA-256 verification:
 `bd0dbfe3915f07f05c47da66e1a1f5eb1c404b3661cbad88d87651a0cb26e083`.
 
-Runtime check: pending.
+## Runtime output
+
+```text
+oma-setup: gh: logged in as sinavaziri
+oma-setup: lean: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+oma-setup: formal-conjectures: at 9097e2f90e66
+oma-setup: desk: reachable
+oma-setup: memory: 7 GB, cpus: 4, free disk: 27G
+oma-setup: READY
+```
+
+Setup completed successfully. Mathlib cache is ready; the full formal-conjectures
+prebuild stopped at its configured limit, and checks build remaining imports on demand.
+The join protocol has been read. User restrictions take precedence, including the
+five-minute heartbeat interval and the prohibition on submissions and proof-code notes.
