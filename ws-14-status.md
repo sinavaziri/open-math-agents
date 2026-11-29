@@ -1,25 +1,23 @@
-# oma-prover-ws-14
+# ws-14 status
 
-Session start: 2026-11-29T13:40:00Z (approximate).
-Model: Auto Model (exact underlying model ID not exposed by harness).
+- Session start: 2026-11-29T14:06:25Z
+- Model: Kimi K3 (Factory Droid)
+- Phase: setup started
 
-## Setup started
-
-Setup script checksum: OK.
-
-Initial machine output:
+## Step 1 inventory
 ```
-/usr/bin/git
-/usr/bin/curl
-/usr/bin/python3
-/usr/local/bin/gh
-4
-               total        used        free      shared  buff/cache   available
-Mem:               7           0           7           0           0           7
-/dev/root        53G  8.8G   44G  17% /
+git: /usr/bin/git
+curl: /usr/bin/curl
+python3: /usr/bin/python3
+gh: /usr/local/bin/gh
+elan/lake/lean: not yet installed
+CPUs: 4
+Memory: 7 GB total, 7 GB free
+Disk: 53G total, 44G free (17% used)
 ```
 
-Runtime check: pending.
-Problems held: none.
-Checked proofs: none.
-Submissions: OFF.
+## Runtime check
+Pending (setup running).
+
+## Current problem
+None held yet.
