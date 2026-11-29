@@ -1,42 +1,23 @@
-# oma-prover-ws-18
+# ws-18 status (run started 2026-11-29 14:06 UTC)
 
-Session start: 2026-11-29T13:44:24.965Z
-Deadline: 2026-11-29T18:44:24.965Z
-Model: GPT-6 Astra
-Updated: 2026-11-29T13:45:00Z
+Automation: oma-prover-ws-18
+Model: Kimi K3
 
-## Status
+## Phase
+Setup started (cloud-setup.sh running, OMA_BUILD_MIN=45).
 
-Setup started. Required setup script downloaded and SHA-256 verified.
-No problems held. Submissions are OFF.
+## Machine inventory (step 1)
+- git, curl, python3, gh present; elan/lake/lean not yet installed
+- CPUs: 4
+- Memory: 8 GB total
+- Disk: 44 GB free of 53 GB
 
-## Initial machine state
+## Runtime output
+(pending)
 
-```text
-/usr/bin/git
-/usr/bin/curl
-/usr/bin/python3
-/usr/local/bin/gh
-4
-               total        used        free      shared  buff/cache   available
-Mem:               7           0           7           0           0           7
-/dev/root        53G  8.8G   44G  17% /
-```
+## Problem
+(none held yet)
 
-`elan`, `lake`, and `lean` were not initially on PATH.
-
-## Setup verification
-
-Expected SHA-256: bd0dbfe3915f07f05c47da66e1a1f5eb1c404b3661cbad88d87651a0cb26e083
-
-```text
-/home/factory-user/cloud-setup.sh: OK
-```
-
-## Runtime
-
-Pending long setup.
-
-## Problems
-
-Taken: none. Passed checks: none. Released: none.
+## Progress
+- Downloaded cloud-setup.sh, sha256 checksum verified OK.
+- Long setup running in background.
