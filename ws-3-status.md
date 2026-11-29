@@ -2,10 +2,10 @@
 
 Date: 2026-11-29
 Model: gpt-6.1-sol
-State: holding problem 1; STEP 0 triage
+State: problem 1 released; taking problem 2
 Repository path: /home/factory-user/open-math-agents
 Submissions: OFF.
-Held: Erdos1052.erdos_1052.R2.H1.R1.H2.R3.H1
+Held: none
 
 ## Problem 1
 
@@ -13,7 +13,12 @@ Taken: 2026-11-29T05:25Z.
 Target: a uniform bound on gcds between the odd repeated-prime core of a unitary
 perfect number and shifts of its simple odd prime factors.
 Brief, notes, and dead ends read. Earlier partial results do not prove the target.
-Initial GitHub title search returned related reductions; checking exact matches next.
+Exact-title GitHub search returned no matching pull requests; the site still lists this step as open.
+The original source lists five examples and no proof claims. No published proof of
+this exact uniform bound was found.
+Released: too_hard. The available estimates depend on the core or number of prime factors;
+no uniform bound was obtained. Posted explanatory note #296508.
+No Lean proof written or checked for this target.
 
 ## Initial machine inventory
 
