@@ -1,12 +1,12 @@
 # ws-43 status
 
 - Session start: 2026-11-29T13:46:49Z
-- Last update: 2026-11-29T13:48:00Z
+- Last update: 2026-11-29T14:12:00Z
 - Worker: oma-prover-ws-43
 - Model: grok-4.7
 - Agent: droid
 - Account: sinavaziri
-- Phase: setup started
+- Phase: setup running (Mathlib cache done, prebuilding formal-conjectures, ~86% at 14:10Z)
 
 ## Step 1: machine state
 
@@ -16,21 +16,23 @@ command -v git curl python3 gh elan lake lean
 /usr/bin/curl
 /usr/bin/python3
 /usr/local/bin/gh
-(elan, lake, lean: not installed yet)
+(elan, lake, lean installed by setup since)
 
 nproc: 4
-free -g:
-               total        used        free      shared  buff/cache   available
-Mem:               7           0           7           0           0           7
-df -h ~:
-/dev/root        53G  8.7G   44G  17% /
+Mem: 7 GB
+Disk: 44G free of 53G at start
 ```
 
 ## Setup progress
 
-- cloud-setup.sh checksum: OK (`bd0dbfe3915f07f05c47da66e1a1f5eb1c404b3661cbad88d87651a0cb26e083`)
-- gh: already logged in as sinavaziri
-- Next: `OMA_BUILD_MIN=45 bash ~/cloud-setup.sh`, then runtime check
+- cloud-setup.sh checksum: OK
+- gh: logged in as sinavaziri
+- open-math-agents cloned to ~/open-math-agents (origin = sinavaziri fork, upstream = lefttosolve2)
+- formal-conjectures pinned at 9097e2f90e66
+- Mathlib cache: ready (~8690 files downloaded)
+- Prebuild of FormalConjectures library in progress with 45 min cap
+- Next: `bash ~/cloud-setup.sh runtime`, expect READY, then take problems
+  with `tools/oma.sh next --kind known --source Wikipedia`
 
 ## Problem
 
@@ -38,4 +40,4 @@ None yet. Setup not finished.
 
 ## Runtime
 
-Not run yet.
+Pending; will run after the prebuild step ends.
