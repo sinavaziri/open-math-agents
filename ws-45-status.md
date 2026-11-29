@@ -3,9 +3,9 @@
 - Session start: 2026-11-29T14:03:01Z (5-hour budget ends about 19:03 UTC)
 - Automation: oma-prover-ws-45
 - Agent: droid
-- Model: claude-fable-5.2
-- State: setup started (cloud-setup.sh checksum OK; build running in background with OMA_BUILD_MIN=45)
-- Last updated: 2026-11-29T14:05Z
+- Model: Kimi K3
+- State: setup in progress (cloud-setup.sh checksum OK; build running in background with OMA_BUILD_MIN=45; repository cloned, fetching fork and formal-conjectures next)
+- Last updated: 2026-11-29T14:07Z
 
 ## Step 1: what the computer already had
 
@@ -35,3 +35,4 @@ none held yet
 
 - 14:03 session started on a fresh computer (nothing left from the earlier run)
 - 14:04 cloud-setup.sh downloaded, SHA-256 verified, setup launched
+- 14:05 repository lefttosolve2/open-math-agents cloned (origin = sinavaziri/open-math-agents)
