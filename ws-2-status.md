@@ -2,7 +2,7 @@
 
 Date: 2026-11-29
 Model: Auto Model (exact backend model ID not exposed; configured selection is auto)
-Phase: first problem released
+Phase: second problem taken; STEP 0 and prior notes reviewed
 Repository: /home/factory-user/open-math-agents
 Submissions: OFF. No pull requests will be opened.
 
@@ -29,8 +29,8 @@ oma-setup: memory: 7 GB, cpus: 4, free disk: 27G
 oma-setup: READY
 ```
 
-Problems taken: 1.
-Problems held: none.
+Problems taken: 2.
+Problems held: Erdos1052.erdos_1052.R2.H1.R1.H1.R3.H1.R2.H3.R1.H3.
 Proofs checked: 0.
 
 The known queue redirected to a reduction step during the live event.
@@ -39,3 +39,7 @@ on prime-power factors in the odd part of the 2-adic valuation needs substantial
 unitary-perfect-number theory. No proof code copied or changed.
 Released first problem as too_hard after posting note #296277. The exact-title
 pull request search returned no entries; the broad search had unrelated targets.
+
+Second target: a uniform bound for the repeated-prime part of 2^v2(n)+1.
+Desk reports unsolved. Prior checked notes prove helper identities and
+obstructions, not this H3. No teammate proof code has been copied.
