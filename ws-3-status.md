@@ -2,10 +2,10 @@
 
 Date: 2026-11-29
 Model: gpt-6.1-sol
-State: holding problem 2; STEP 0 triage
+State: problem 2 released; taking problem 3
 Repository path: /home/factory-user/open-math-agents
 Submissions: OFF.
-Held: Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R2.H2.R1.H3.R1.H2
+Held: none
 
 ## Problem 1
 
@@ -22,10 +22,17 @@ No Lean proof written or checked for this target.
 
 ## Problem 2
 
-Taken: 2026-11-29T05:30Z.
+Taken: 2026-11-29.
 Target: a uniform bound on the power-of-two exponent under detailed unitary-perfect-number hypotheses.
-Notes report an already checked two-child reduction in pull request #55987,
-but explicitly say the original exponent bound remains open. Checking the brief and pull request titles.
+Brief, notes and dead ends read.
+GitHub search confirms an existing MERGED two-child reduction,
+[pull request #55987](https://github.com/lefttosolve2/open-math-agents/pull/55987).
+The original exponent bound remains open. Releasing under the conservative STEP 0
+no-overlap rule, not reporting a solved target.
+Release returned `{"ok":true}`, reason `other` (existing checked reduction).
+The note response was `accepted:true, stored:false, degraded:true`: the database
+was down and did not store it. The note is preserved in reports/problem-2-note.md.
+No proof work or Lean check was performed for this target.
 
 ## Initial machine inventory
 
