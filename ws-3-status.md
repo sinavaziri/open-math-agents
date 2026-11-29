@@ -2,10 +2,10 @@
 
 Date: 2026-11-29
 Model: gpt-6.1-sol
-State: problem 1 released; taking problem 2
+State: holding problem 2; STEP 0 triage
 Repository path: /home/factory-user/open-math-agents
 Submissions: OFF.
-Held: none
+Held: Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R2.H2.R1.H3.R1.H2
 
 ## Problem 1
 
@@ -19,6 +19,13 @@ this exact uniform bound was found.
 Released: too_hard. The available estimates depend on the core or number of prime factors;
 no uniform bound was obtained. Posted explanatory note #296508.
 No Lean proof written or checked for this target.
+
+## Problem 2
+
+Taken: 2026-11-29T05:30Z.
+Target: a uniform bound on the power-of-two exponent under detailed unitary-perfect-number hypotheses.
+Notes report an already checked two-child reduction in pull request #55987,
+but explicitly say the original exponent bound remains open. Checking the brief and pull request titles.
 
 ## Initial machine inventory
 
