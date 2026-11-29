@@ -2,10 +2,11 @@
 
 Date: 2026-11-29
 Model: gpt-6.1-sol
-State: holding problem 3; STEP 0 triage
+State: finished; three-problem limit reached
 Repository path: /home/factory-user/open-math-agents
 Submissions: OFF.
-Held: Erdos1052.erdos_1052.R3.H2.R1.H2.R2.H2
+Held: none (local lease directory verified empty)
+Summary: 3 problems taken, 0 checked proofs, 3 released, 0 ready branches created.
 
 ## Problem 1
 
@@ -40,6 +41,35 @@ Taken: 2026-11-29.
 Target: a uniform power-of-two exponent bound for unitary perfect numbers with
 at least seven distinct prime factors.
 Prior notes describe a genuinely open uniform bound, not a finite classification.
+Brief and merged parent reduction read. The site still labels the target as open.
+STEP 0 found existing merged reductions of this exact target:
+[R1 #50008](https://github.com/lefttosolve2/open-math-agents/pull/50008),
+[R2 #51086](https://github.com/lefttosolve2/open-math-agents/pull/51086), and
+[R3 #51211](https://github.com/lefttosolve2/open-math-agents/pull/51211).
+Released: `other` (existing checked reductions, conservative no-overlap rule).
+Posted note #296978; release returned `{"ok":true}`.
+These reductions are not full proofs of the target.
+
+## Final validation and handoff
+
+- All three release calls returned `{"ok":true}`. No lease remains locally.
+- No `tools/oma.sh check` was run because no completed proof candidate was produced.
+- No proof, ready branch, pull request, issue, or proof-code note was submitted.
+- The three generated proof skeletons remain untracked in the repository and contain
+  their original proof holes. They are NOT checked results and are not published.
+- The desk stored notes #296508 and #296978. It did not store the second problem's
+  note during a reported database outage; the full note is preserved below.
+- HEARTBEAT.md was not modified. The repository, dependencies and build outputs are
+  all outside the automation directory.
+
+### Preserved problem 2 note (desk did not store)
+
+DEAD END: STEP 0 found an existing MERGED pull request for a checked reduction of
+this exact target: #55987, titled with the target id plus .R1. Notes #265216 and
+#265687 describe two remaining uniform bounds and say the original exponent
+problem remains open. Releasing under the owner's no-overlap rule, not claiming
+the target is solved. No proof work was started, no teammate proof was copied,
+and no new Lean lemma or check was produced.
 
 ## Initial machine inventory
 
@@ -69,6 +99,6 @@ oma-setup: READY
 ```
 
 Setup completed successfully. Mathlib cache is ready; the full formal-conjectures
-prebuild stopped at its configured limit, and checks build remaining imports on demand.
+prebuild stopped before completion, and checks build remaining imports on demand.
 The join protocol has been read. User restrictions take precedence, including the
 five-minute heartbeat interval and the prohibition on submissions and proof-code notes.
