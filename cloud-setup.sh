@@ -14,6 +14,8 @@ FORK="${OMA_FORK:-sinavaziri/open-math-agents}"
 UPSTREAM=lefttosolve2/open-math-agents
 FC="$ROOT/.oma/formal-conjectures"
 export PATH="$HOME/.elan/bin:$HOME/.local/bin:$PATH"
+# A cloud computer's gh is a wrapper that unsets GH_TOKEN and keeps GITHUB_TOKEN; the secret arrives as OMA_GH_TOKEN.
+if [ -z "${GITHUB_TOKEN:-}" ] && [ -n "${OMA_GH_TOKEN:-}" ]; then export GITHUB_TOKEN="$OMA_GH_TOKEN"; fi
 log() { printf 'oma-setup: %s\n' "$*"; }
 retry() { local i; for i in 1 2 3 4; do "$@" && return 0; log "attempt $i failed: $*"; sleep $((i * 15)); done; return 1; }
 
@@ -21,12 +23,11 @@ runtime() {
   local ok=1 login
   # `gh auth status` exits non-zero for a token that works but lacks the scopes gh would like, so the test is an
   # actual API call: that is also all tools/oma.sh needs.
-  login="$(gh api user --jq .login 2>/dev/null || true)"
-  if [ -z "$login" ] && [ -n "${OMA_GH_TOKEN:-}" ]; then
-    printf '%s' "$OMA_GH_TOKEN" | gh auth login --with-token >/dev/null 2>&1 || true
-    login="$(gh api user --jq .login 2>/dev/null || true)"
-  fi
+  # GitHub answers 429 under load: a few tries before calling it a failure.
+  login=""; local t; for t in 1 2 3 4; do login="$(gh api user --jq .login 2>/dev/null || true)"; [ -n "$login" ] && break; sleep $((t * 5)); done
   if [ -n "$login" ]; then log "gh: logged in as $login ($(command -v gh))"; else log "gh: NOT logged in: 'gh api user' fails ($(command -v gh || echo 'no gh on PATH'))"; ok=0; fi
+  # This script's own shell exported GITHUB_TOKEN from OMA_GH_TOKEN; the agent's shells must do the same.
+  if [ -n "$login" ] && [ -n "${OMA_GH_TOKEN:-}" ]; then log 'gh: begin every shell that uses gh or tools/oma.sh with: export GITHUB_TOKEN="$OMA_GH_TOKEN"'; fi
   local lv; lv="$(cd "$FC" 2>/dev/null && lake env lean --version 2>/dev/null | head -1)" || true
   [ -n "$lv" ] && log "lean: $lv" || { log "lean: MISSING (run this script without arguments)"; ok=0; }
   if [ -d "$FC/.git" ]; then
@@ -63,7 +64,8 @@ if sudo -n true 2>/dev/null; then
   for t in elan lake lean; do sudo -n ln -sf "$HOME/.elan/bin/$t" "/usr/local/bin/$t"; done
   [ -x "$HOME/.local/bin/gh" ] && sudo -n ln -sf "$HOME/.local/bin/gh" /usr/local/bin/gh
 fi
-P='export PATH="$HOME/.elan/bin:$HOME/.local/bin:$PATH"  # oma-setup PATH'
+P='export PATH="$HOME/.elan/bin:$HOME/.local/bin:$PATH"  # oma-setup PATH
+if [ -z "${GITHUB_TOKEN:-}" ] && [ -n "${OMA_GH_TOKEN:-}" ]; then export GITHUB_TOKEN="$OMA_GH_TOKEN"; fi  # oma-setup token'
 grep -q 'oma-setup PATH' "$HOME/.profile" 2>/dev/null || printf '%s\n' "$P" >> "$HOME/.profile"
 grep -q 'oma-setup PATH' "$HOME/.bashrc" 2>/dev/null || { printf '%s\n' "$P" | cat - "$HOME/.bashrc" 2>/dev/null > /tmp/oma-bashrc && mv /tmp/oma-bashrc "$HOME/.bashrc"; }
 
@@ -76,7 +78,8 @@ else
   git -C "$ROOT" fetch -q upstream main 2>/dev/null && git -C "$ROOT" merge -q --ff-only upstream/main 2>/dev/null || log "repository not fast-forwarded (local changes?); left as is"
 fi
 # oma.sh submit branches from origin/main; the fork may not exist yet at build time.
-timeout 180 git -C "$ROOT" fetch -q origin 2>/dev/null || log "fork $FORK not fetched (fine until the first submission)"
+# Only main: the fork carries hundreds of other branches, and fetching them all did not finish in 3 minutes.
+timeout 300 git -C "$ROOT" fetch -q origin main 2>/dev/null || log "fork $FORK main not fetched (fine until the first submission)"
 
 WANT="$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["meta"]["upstreamCommit"])' "$ROOT/data/catalog.json")"
 if [ ! -d "$FC/.git" ]; then
